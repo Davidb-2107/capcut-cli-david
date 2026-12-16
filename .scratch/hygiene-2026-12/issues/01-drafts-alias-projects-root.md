@@ -19,7 +19,7 @@ Base existante : le travail WorkBuddy non commité contient le bloc (fin de `par
 - [x] `register --drafts X` écrit dans X, jamais dans la vraie installation (test avec HOME/LOCALAPPDATA redirigés)
 - [x] Les deux flags fournis avec des valeurs différentes -> erreur explicite, exit non nul
 - [x] Aide CLI mise à jour (les deux flags sont des alias)
-- [ ] golden-output identique, CI 15/15 (golden : seuls `global/help` et `global/help-no-args` changent, voulu par le critère précédent ; régénéré)
+- [x] golden-output identique, CI 15/15 (golden : seuls `global/help` et `global/help-no-args` changent, voulu par le critère précédent ; régénéré)
 
 **Preuve (2026-12-16, branche `fix/01-drafts-alias`) :**
 
@@ -37,7 +37,7 @@ ok 6 - both flags, same directory spelled differently → no false conflict
 
 Après correctif : 6/6. Suite complète 749/749, `biome ci` propre.
 
-**Status:** in-progress
+**Status:** done (PR #18 fusionnée le 2026-12-16, master 1857ea3)
 
 **Blocked by:** -
 
