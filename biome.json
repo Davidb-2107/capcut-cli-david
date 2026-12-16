@@ -10,9 +10,7 @@
     "includes": [
       "src/**/*.ts",
       "test/**/*.ts",
-      "packages/**/*.ts",
       "*.json",
-      "packages/**/*.json",
       "scripts/golden-output.mjs",
       "scripts/coverage-gate.mjs",
       "test/golden-output.test.mjs"
@@ -23,7 +21,7 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 120,
-    "lineEnding": "auto"
+    "lineEnding": "lf"
   },
   "linter": {
     "enabled": true,
