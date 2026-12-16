@@ -1,5 +1,7 @@
 # RELEASE.md — Versioning, cadence, and changelog policy
 
+> **2026-12-16: the package is private, npm publishing has stopped.** `package.json` has `"private": true`, so npm refuses any publish. A `v*` tag now builds, tests, checks the packed tarball and creates a GitHub Release (`.github/workflows/release.yml`), nothing more. The `npm publish` steps below are kept as history only: do not run them.
+
 This document is the rulebook for cutting `capcut-cli-david` releases on npm and GitHub. Every version bump, tag, and `npm publish` must respect what's below.
 
 **Last reviewed:** 2026-05-11
