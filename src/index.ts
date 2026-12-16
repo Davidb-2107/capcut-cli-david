@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { writeSync } from "node:fs";
+import { resolve } from "node:path";
 import { cmdBatch } from "./commands/batch-cli.js";
 import { cmdCascadeWords } from "./commands/cascade-words-cli.js";
 import { cmdCatalogue } from "./commands/catalogue-cli.js";
@@ -59,6 +60,10 @@ Global flags:
       --force     Write even if CapCut is running (skips the open-CapCut guard;
                   CapCut overwrites the draft on close — use only for automation).
                   Env equivalent: CAPCUT_DAVID_FORCE=1
+      --drafts <dir>, --projects-root <dir>
+                  Aliases: the CapCut projects root (draft folders +
+                  root_meta_info.json). Every command accepts either; giving
+                  both with different paths is an error.
 
 Overview (start here):
   info       <project>                          Project overview + material summary
@@ -480,6 +485,20 @@ function parseFlags(args: string[]): { positional: string[]; flags: Flags } {
       positional.push(a);
     }
   }
+  // `--drafts` and `--projects-root` name the same directory, but each command
+  // read only one: `register --drafts X` silently wrote into the real CapCut
+  // install. Normalise here so every command sees both. Resolved paths are
+  // compared so `lib` vs `lib/.` is not a false conflict.
+  if (flags.drafts !== undefined && flags.projectsRoot !== undefined) {
+    if (resolve(flags.drafts) !== resolve(flags.projectsRoot)) {
+      die(
+        "--drafts and --projects-root name the same directory, but different values were given " +
+          `("${flags.drafts}" vs "${flags.projectsRoot}"). Pass only one.`,
+      );
+    }
+  }
+  flags.drafts ??= flags.projectsRoot;
+  flags.projectsRoot ??= flags.drafts;
   return { positional, flags };
 }
 
