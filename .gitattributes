@@ -1,0 +1,6 @@
+# Repo is LF everywhere (CI runs on Linux). Without this, Windows checkouts get CRLF and `biome ci` fails locally.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
