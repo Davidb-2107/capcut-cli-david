@@ -19,6 +19,8 @@ temp/
 !.scratch/arch-workstream/**
 !.scratch/bak-rollback-integrity
 !.scratch/bak-rollback-integrity/**
+!.scratch/hygiene-2026-12
+!.scratch/hygiene-2026-12/**
 
 # pnpm local store (package-manager cache, not source)
 .pnpm-store/
