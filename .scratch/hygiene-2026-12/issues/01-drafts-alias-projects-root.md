@@ -15,13 +15,29 @@ Base existante : le travail WorkBuddy non commité contient le bloc (fin de `par
 
 **Acceptance criteria:**
 
-- [ ] Le test d'alias échoue sur master avant le correctif (prouvé, sortie notée ici)
-- [ ] `register --drafts X` écrit dans X, jamais dans la vraie installation (test avec HOME/LOCALAPPDATA redirigés)
-- [ ] Les deux flags fournis avec des valeurs différentes -> erreur explicite, exit non nul
-- [ ] Aide CLI mise à jour (les deux flags sont des alias)
-- [ ] golden-output identique, CI 15/15
+- [x] Le test d'alias échoue sur master avant le correctif (prouvé, sortie notée ici)
+- [x] `register --drafts X` écrit dans X, jamais dans la vraie installation (test avec HOME/LOCALAPPDATA redirigés)
+- [x] Les deux flags fournis avec des valeurs différentes -> erreur explicite, exit non nul
+- [x] Aide CLI mise à jour (les deux flags sont des alias)
+- [ ] golden-output identique, CI 15/15 (golden : seuls `global/help` et `global/help-no-args` changent, voulu par le critère précédent ; régénéré)
 
-**Status:** ready-for-agent
+**Preuve (2026-12-16, branche `fix/01-drafts-alias`) :**
+
+Avant correctif (code de master `5ab5e84`), `node --test test/projects-root-alias.test.mjs` :
+
+```
+not ok 1 - query: --projects-root is honoured (was silently ignored → empty result)
+ok 2 - query: --drafts still works (no regression)
+not ok 3 - register: --drafts writes into the given dir, never the platform default
+ok 4 - register: --projects-root still works (no regression)
+not ok 5 - both flags with different values → exit 1 naming both (no silent precedence)
+ok 6 - both flags, same directory spelled differently → no false conflict
+# pass 3, fail 3
+```
+
+Après correctif : 6/6. Suite complète 749/749, `biome ci` propre.
+
+**Status:** in-progress
 
 **Blocked by:** -
 
