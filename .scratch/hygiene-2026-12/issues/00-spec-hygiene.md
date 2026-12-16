@@ -2,6 +2,8 @@
 
 **Ouvert :** 2026-12-16. **Base :** master `3b02878` (après PR #16, fins de ligne LF).
 
+**EN PAUSE depuis le 2026-12-16** (décision de David) : après un essai concluant, WeftCut devient l'outil de montage et capcut-cli est mis en pause. Ticket 01 fait (PR #18). Tickets 02 à 10 non commencés, à reprendre seulement si capcut-cli redevient actif.
+
 ## Pourquoi
 
 Reprise du projet après deux mois sans activité. Inventaire complet le 2026-12-16 : le cœur est sain (743 tests, golden, couverture 95 % lignes, CI 15/15), mais quatre sources d'audit restaient non traitées. Ce chantier garde ce qui est encore vrai aujourd'hui et utile **quel que soit le rôle futur de capcut-cli**.
