@@ -1,6 +1,7 @@
 {
   "name": "capcut-cli-david",
   "version": "2.7.0",
+  "private": true,
   "description": "Fork of capcut-cli — CapCut/JianYing draft CLI extended with creation primitives (keyframes, Ken Burns) and the psycho-build pipeline for the TikTok paranoia niche.",
   "type": "module",
   "bin": {
@@ -30,8 +31,7 @@
     "test:golden:write": "node scripts/golden-output.mjs --write",
     "test:fidelity": "node scripts/fidelity-sweep.mjs",
     "test:coverage": "node scripts/coverage-gate.mjs",
-    "dev": "node --import tsx src/index.ts",
-    "prepublishOnly": "npm run build"
+    "dev": "node --import tsx src/index.ts"
   },
   "keywords": [
     "capcut",

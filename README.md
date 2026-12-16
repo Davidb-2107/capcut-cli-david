@@ -39,7 +39,7 @@ The audience: anyone scripting CapCut drafts. TikTok creators automating shorts,
 
 ## Install
 
-The CLI is a private internal engine — it is **not published to npm**. Build from source:
+The CLI is a private internal engine — it is **not published to npm** (`"private": true` in `package.json`; the old `capcut-cli-david` 2.7.0 on npm is no longer maintained). Build from source:
 
 ```bash
 git clone https://github.com/Davidb-2107/capcut-cli-david.git
