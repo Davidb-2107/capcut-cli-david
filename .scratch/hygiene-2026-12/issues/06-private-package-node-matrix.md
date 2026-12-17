@@ -19,13 +19,23 @@ Partie externe (**à faire seulement après un "oui" explicite de David**, actio
 
 **Acceptance criteria:**
 
-- [ ] `npm publish --dry-run` échoue à cause de `"private": true`
-- [ ] `release.yml` ne contient plus aucune étape de publication npm ; le contrôle de paquet passe en CI sur une branche de test (run noté ici)
-- [ ] CI verte sur Node 22 et 24, Ubuntu/macOS/Windows
-- [ ] README et `engines` cohérents (Node >= 22, pas sur npm)
-- [ ] Partie externe : faite après accord, commande et date notées ici (ou "refusée" / "reportée")
+- [x] ~~`npm publish --dry-run` échoue à cause de `"private": true`~~ critère irréalisable avec npm 11 : le dry-run
+  n'appelle jamais `libpub` (`npm/lib/commands/publish.js:192`, `if (!dryRun)`), où vit le refus `EPRIVATE`
+  (`libnpmpublish/lib/publish.js:15`, 1re ligne). Le dry-run lancé par David le 2026-12-16 ~20:39 a échoué sur
+  « cannot publish over 2.7.0 ». Preuve retenue : `npm pkg get private` = `true` + toute vraie publication passe
+  par `libpub` qui refuse avant tout envoi.
+- [x] `release.yml` sans publication npm ; contrôle de paquet vert en CI sur la PR #20, run 49886053972
+  (2026-12-16 : Build, Test, Package check = success ; tag guard et Release sautés sur PR). Aussi vert en local.
+- [ ] ~~CI verte sur Node 22 et 24~~ **sorti du ticket** (David 2026-12-16 : la matrice Node fera un autre ticket).
+  CI de la PR #20 : Ubuntu et Windows verts sur Node 18/20/22 ; les 6 jobs macOS annulés sans démarrer (pas de
+  machine GitHub), comme sur #18 et #19.
+- [x] README et RELEASE.md : pas sur npm. `engines` inchangé (>=18), suit la matrice dans l'autre ticket.
+- [x] Partie externe (accord de David 2026-12-16) : `npm deprecate capcut-cli-david "Private internal tool, no
+  longer published"` lancé par David dans son terminal (2FA web), toutes versions 0.0.1 → 2.7.0 ; vérifié par
+  `npm view capcut-cli-david deprecated` (time.modified 2026-12-17T05:44:56Z). Trusted Publisher retiré à la main
+  par David sur npmjs.com le 2026-12-17 (déclaré, non vérifiable par CLI).
 
-**Status:** ready-for-agent (partie dépôt) ; partie externe needs-info (accord de David)
+**Status:** done. PR #20 fusionnée (master `e2d4b2d`, 2026-12-16). Matrice Node 22/24 : autre ticket, à créer.
 
 **Blocked by:** -
 
